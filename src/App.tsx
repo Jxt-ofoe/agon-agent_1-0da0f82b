@@ -1,6 +1,6 @@
 import { useState, useEffect } from 'react'
 import { motion, AnimatePresence } from 'framer-motion'
-import { Phone, MapPin, Clock, Star, Instagram, ChevronUp, Menu as MenuIcon, X, ExternalLink, Utensils, Music, Martini, Users, ArrowRight } from 'lucide-react'
+import { Phone, MapPin, Clock, Star, Instagram, ChevronUp, Menu as MenuIcon, X, ExternalLink, Utensils, Music, Martini, Users, MessageCircle } from 'lucide-react'
 
 type TabType = 'home' | 'menu' | 'reviews' | 'info' | 'instagram'
 
@@ -11,6 +11,8 @@ const tabs: { id: TabType; label: string }[] = [
   { id: 'info', label: 'Info & Hours' },
   { id: 'instagram', label: 'Instagram' },
 ]
+
+const WHATSAPP_URL = 'https://wa.me/233594815559'
 
 function App() {
   const [activeTab, setActiveTab] = useState<TabType>('home')
@@ -124,7 +126,7 @@ function App() {
       {/* Main Content */}
       <main className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 md:py-12">
         <AnimatePresence mode="wait">
-          {activeTab === 'home' && <HomeTab key="home" />}
+          {activeTab === 'home' && <HomeTab key="home" onViewMenu={() => setActiveTab('menu')} />}
           {activeTab === 'menu' && <MenuTab key="menu" />}
           {activeTab === 'reviews' && <ReviewsTab key="reviews" />}
           {activeTab === 'info' && <InfoTab key="info" />}
@@ -132,13 +134,15 @@ function App() {
         </AnimatePresence>
       </main>
 
-      {/* Floating Call Button */}
+      {/* Floating WhatsApp Button */}
       <a
-        href="tel:+233594815559"
-        className="fixed bottom-6 right-6 z-40 bg-[#8B5A2B] hover:bg-[#6B4423] text-white px-5 py-3 rounded-full shadow-2xl flex items-center gap-2 transition-all duration-300 hover:scale-105 hover:shadow-[#8B5A2B]/30"
+        href={WHATSAPP_URL}
+        target="_blank"
+        rel="noopener noreferrer"
+        className="fixed bottom-6 right-6 z-40 bg-[#25D366] hover:bg-[#1ebe5d] text-white px-5 py-3 rounded-full shadow-2xl flex items-center gap-2 transition-all duration-300 hover:scale-105"
       >
-        <Phone size={20} className="animate-pulse" />
-        <span className="font-semibold hidden sm:inline">Call to Order</span>
+        <MessageCircle size={20} className="animate-pulse" />
+        <span className="font-semibold hidden sm:inline">Order on WhatsApp</span>
       </a>
 
       {/* Back to Top Button */}
@@ -244,7 +248,7 @@ function App() {
 }
 
 // Home Tab Component
-function HomeTab() {
+function HomeTab({ onViewMenu }: { onViewMenu: () => void }) {
   return (
     <motion.div
       initial={{ opacity: 0, y: 20 }}
@@ -283,17 +287,16 @@ function HomeTab() {
             </p>
             <div className="flex flex-wrap gap-3">
               <a
-                href="#"
-                className="bg-[#F4A261] hover:bg-[#E8914F] text-white px-6 py-3 rounded-full font-semibold transition-all duration-300 hover:scale-105 flex items-center gap-2 shadow-lg"
+                href={WHATSAPP_URL}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="bg-[#25D366] hover:bg-[#1ebe5d] text-white px-6 py-3 rounded-full font-semibold transition-all duration-300 hover:scale-105 flex items-center gap-2 shadow-lg"
               >
-                Order Collection/Delivery
-                <ArrowRight size={18} />
+                <MessageCircle size={18} />
+                Order on WhatsApp
               </a>
               <button
-                onClick={() => {
-                  const menuBtn = document.querySelector('[data-tab="menu"]') as HTMLButtonElement
-                  menuBtn?.click()
-                }}
+                onClick={onViewMenu}
                 className="bg-white/20 backdrop-blur-sm hover:bg-white/30 text-white border-2 border-white/30 px-6 py-3 rounded-full font-semibold transition-all duration-300 hover:scale-105"
               >
                 View Menu
